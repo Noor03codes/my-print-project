@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f2ed">
+  <title>Read. Connect. Pocket.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./three.min.js"></script>
+</head>
+<body>
+  <main id="scroll-track" data-editorial-reader>
+    <div id="sticky-stage">
+      <h1 class="visually-hidden">Read. Connect. Pocket.</h1>
+      <svg class="arc-heading" viewBox="0 0 400 175" aria-hidden="true">
+        <path id="monumental-arc" d="M 19,172 V 106 A 77,77 0 0,1 96,29 H 399" fill="none"/>
+        <text><textPath id="monumental-title-path" href="#monumental-arc" startOffset="0%">Read. Connect. Pocket</textPath></text>
+      </svg>
+
+      <aside class="editorial" aria-label="Explore the reader">
+        <div class="editorial-group">
+          <button type="button" data-front="1" aria-pressed="false">READ</button>
+          <button type="button" data-front="3" aria-pressed="false">CONNECT</button>
+          <button type="button" data-front="4" aria-pressed="false">RELATE</button>
+          <button type="button" data-front="5" aria-pressed="false">POCKET</button>
+          <button type="button" data-front="9" aria-pressed="false">WITH</button>
+          <details class="works">
+            <summary>WORKS</summary>
+            <div class="works-panels" aria-label="Artwork panels" role="group">
+              <button type="button" data-front="2" aria-pressed="false" aria-label="Artwork panel 2">02</button>
+              <button type="button" data-front="6" aria-pressed="false" aria-label="Artwork panel 6">06</button>
+              <button type="button" data-front="7" aria-pressed="false" aria-label="Artwork panel 7">07</button>
+              <button type="button" data-front="8" aria-pressed="false" aria-label="Artwork panel 8">08</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="editorial-group artists">
+          <button type="button" id="artist-toggle" aria-expanded="false" aria-controls="artist-drawer">
+            <span>ARTISTS</span><span class="drawer-mark" aria-hidden="true"></span>
+          </button>
+          <div id="artist-drawer" inert>
+            <div class="artist-cells">
+              <p id="artist-unlock">Unfold past 60% or explore two front panels to meet the artists.</p>
+              <button type="button" data-back="5" disabled aria-expanded="false" aria-controls="about-aksh"><span>Aksh Diwan Garg</span></button>
+              <div id="about-aksh" class="editorial-answer"><p>Read for the traces that an encounter leaves behind.</p></div>
+              <button type="button" data-back="3" disabled aria-expanded="false" aria-controls="about-vikrant"><span>Vikrant Kano</span></button>
+              <div id="about-vikrant" class="editorial-answer"><p>Look for the ways a shared space shapes the experience of being together.</p></div>
+              <button type="button" data-back="7" disabled aria-expanded="false" aria-controls="about-shikha"><span>Shikha Soni</span></button>
+              <div id="about-shikha" class="editorial-answer"><p>Consider what comes into view when we look closely at the people around us.</p></div>
+              <button type="button" data-back="9" disabled aria-expanded="false" aria-controls="about-devna"><span>Devna Rajoria</span></button>
+              <div id="about-devna" class="editorial-answer"><p>Consider how memory changes what we carry forward from a relationship.</p></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="canvas-container" aria-label="Interactive folded reader"></div>
+
+      <nav class="reader-controls" aria-label="Reader controls">
+        <div class="progress-control">
+          <label class="visually-hidden" for="fold-slider">Unfolding progress</label>
+          <input type="range" id="fold-slider" min="0" max="100" value="0" step="0.25">
+        </div>
+        <button type="button" id="toggle-spin-btn" data-icon-button aria-label="Pause spin" title="Pause spin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M9 6v12m6-12v12"/><path class="play-icon" d="m9 6 9 6-9 6Z"/></svg>
+        </button>
+        <button type="button" id="reset-view-btn" data-icon-button aria-label="Reset view" title="Reset view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7m-2-7V5m0 6h6"/></svg>
+        </button>
+        <button type="button" id="hand-toggle" aria-pressed="false">Hand Control</button>
+      </nav>
+      <div class="tracking-help">
+        <p id="hand-help" hidden>Point to aim. Pinch and move to rotate, or pinch briefly to focus. Use both hands to zoom.</p>
+        <p id="hand-status" role="status" hidden></p>
+      </div>
+    </div>
+  </main>
+  <script src="./SECOND%20PAGE/textures.js"></script>
+  <script src="./SECOND%20PAGE/creaseMath.js"></script>
+  <script src="./SECOND%20PAGE/continuousMapFold.js"></script>
+  <script src="./SECOND%20PAGE/cameraController.js"></script>
+  <script src="./SECOND%20PAGE/handControls.js"></script>
+  <script src="./SECOND%20PAGE/app.js"></script>
+</body>
+</html>
